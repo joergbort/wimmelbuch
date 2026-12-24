@@ -1,0 +1,85 @@
+:root { --tinte: #4a2c3a; --papier: #fff8e8; --sand: #d6b98f; --gelb: #ffcb3d; --gruen: #4c9a48; --rot: #e2453c; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--sand); color: var(--tinte); font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 4px solid #2f6f96; outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+
+.seite { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; padding: 24px; overflow-y: auto; }
+#start { background: url(bilder/wochenmarkt.jpg) center / cover; }
+.schild { background: var(--papier); border: 5px solid var(--tinte); border-radius: 34px; padding: 26px 54px 30px; text-align: center; box-shadow: inset 0 0 0 7px var(--papier), inset 0 0 0 11px #ff9a4a; }
+h1 { font-size: clamp(44px, 9vw, 92px); line-height: 1.05; }
+.schild p { font-size: clamp(20px, 3vw, 28px); margin-top: 6px; }
+h2 { font-size: clamp(32px, 5vw, 50px); text-align: center; }
+.gross { background: var(--rot); color: #fff; font-weight: 800; font-size: clamp(24px, 3.6vw, 36px); padding: 18px 44px; border: 5px solid var(--tinte); border-radius: 28px; }
+.gross.hell { background: var(--gelb); color: var(--tinte); }
+.gross:active, .kachel:active, .stufe:active { transform: scale(.96); }
+.markise { position: absolute; top: 0; left: 0; right: 0; height: 74px; background: repeating-linear-gradient(90deg, #ff9a4a 0 60px, #fff6e6 60px 120px); border-bottom: 5px solid var(--tinte); }
+
+.kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 30px; width: min(1000px, 100%); }
+/* Genau vier Bilder im Querformat: zwei mal zwei statt drei und eins */
+@media (orientation: landscape) { .kacheln:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; gap: 20px 34px; width: min(100%, 94vh - 134px); } }
+/* Genau fünf oder sechs Bilder: so schmal, dass die Überschrift nicht unter der Markise verschwindet */
+.kacheln:has(> :nth-child(5):last-child, > :nth-child(6):last-child) { grid-template-columns: 1fr 1fr; gap: 22px 30px; width: min(100%, 100vh - 520px, 790px); }
+@media (orientation: landscape) { .kacheln:has(> :nth-child(5):last-child, > :nth-child(6):last-child) { grid-template-columns: repeat(3, 1fr); width: min(100%, 940px, 200vh - 700px); } }
+.kachel { text-align: center; font-size: 26px; font-weight: 800; }
+.kachel span { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 10px; border: 5px solid var(--tinte); border-radius: 26px; background: #e9d6b4 center / cover; font-size: 20px; font-weight: 600; }
+.kachel:disabled { cursor: default; color: #7d6350; transform: none; }
+.kachel:disabled span { border-style: dashed; border-color: #9c8068; }
+
+.stufenwahl { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.stufe { position: relative; width: 250px; padding: 26px 14px 22px; background: var(--papier); border: 5px solid var(--tinte); border-radius: 30px; font-size: 25px; font-weight: 800; }
+.stufe .bild { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; height: 104px; margin-bottom: 14px; }
+.stufe .bild svg { width: 38px; height: 38px; }
+.stufe .haken { position: absolute; top: -18px; right: -14px; width: 54px; height: 54px; }
+
+.seite > #zahnrad { left: auto; right: max(20px, env(safe-area-inset-right)); top: max(20px, env(safe-area-inset-top)); }
+.hinweis { font-size: clamp(20px, 2.8vw, 26px); text-align: center; }
+.zahlen, .wahl { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.zahlen.nein { animation: wackeln .4s; }
+.zahl { min-width: 96px; height: 96px; padding: 0 14px; background: var(--papier); border: 5px solid var(--tinte); border-radius: 26px; font-size: 38px; font-weight: 800; }
+.zahl:active { transform: scale(.96); }
+.zahl:disabled { background: #d6efc4; border-color: var(--gruen); color: var(--tinte); }
+.einstellung { width: min(720px, 100%); padding: 24px 28px 28px; background: #f1dfbd; border: 5px solid var(--tinte); border-radius: 30px; text-align: center; font-size: 21px; }
+.einstellung h3 { margin: 0 0 6px; font-size: 29px; }
+.wahl { gap: 14px; margin-top: 18px; }
+.wahl .zahl { height: 80px; font-size: 32px; }
+.zahl[aria-pressed="true"] { background: var(--gelb); }
+
+#spiel { position: fixed; inset: 0; }
+#flaeche { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+#flaeche svg { position: absolute; transform-origin: 0 0; display: block; }
+#strich { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#meldung { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; font-size: 22px; text-align: center; pointer-events: none; }
+.rund { width: 60px; height: 60px; display: grid; place-items: center; background: var(--papier); border: 4px solid var(--tinte); border-radius: 50%; }
+.rund svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.seite > .rund { position: absolute; left: 20px; top: 96px; }
+.ecke { position: absolute; top: max(14px, env(safe-area-inset-top)); display: flex; gap: 10px; }
+.links { left: 14px; flex-direction: column; }
+#lupe { width: 76px; height: 76px; background: var(--gelb); animation: plopp .4s, locken 1.8s .5s ease-in-out infinite; }
+#lupe svg { width: 44px; height: 44px; } .rechts { right: 14px; flex-direction: column; }
+[aria-pressed="true"] > svg .aus, [aria-pressed="false"] > svg .an { display: none; }
+#malen[aria-pressed="true"] { background: #ffb3d1; }
+#wort { position: absolute; left: 50%; bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--leiste, 104px) - 6px); transform: translateX(-50%); padding: 3px 24px 7px; background: var(--papier); border: 4px solid var(--tinte); border-bottom: 0; border-radius: 18px 18px 0 0; font-size: 22px; line-height: 1.2; font-weight: 800; pointer-events: none; text-align: center; white-space: nowrap; }
+#wort:empty { display: none; }
+
+#leiste { --n: 5; --g: min(84px, calc((100vw - 44px) / var(--n) - 8px)); position: absolute; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 8px; padding: 8px 12px; background: var(--papier); border: 4px solid var(--tinte); border-radius: 58px; }
+.platz { position: relative; flex: none; width: var(--g); height: var(--g); border-radius: 50%; border: 4px solid var(--tinte); background: #f1dfbd; }
+.platz > svg { position: absolute; inset: 11%; width: 78%; height: 78%; overflow: visible; }
+.platz.dran { background: var(--gelb); animation: locken 1.6s ease-in-out infinite; }
+.platz.sucht { background: #fff; box-shadow: 0 0 0 5px var(--gelb); }
+.platz.gefunden { background: #d6efc4; border-color: var(--gruen); }
+.platz .haken { inset: auto -8% -6% auto; width: 46%; height: 46%; animation: plopp .4s; }
+.platz.nein { animation: wackeln .4s; }
+@keyframes locken { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-9deg) scale(1.08); } 80% { transform: rotate(9deg) scale(1.08); } 90% { transform: rotate(-5deg); } }
+@keyframes wackeln { 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+@keyframes plopp { from { transform: scale(0); } 70% { transform: scale(1.3); } }
+.puff { position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; margin: -23%; border-radius: 50%; background: #fff; border: 3px solid var(--tinte); pointer-events: none; z-index: 2; animation: puff .65s ease-out forwards; }
+@keyframes puff { from { transform: scale(.4); } 45% { opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(.9); opacity: 0; } }
+#fertig { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(74 44 58 / .35); overflow: hidden; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 24px; }
+.konfetti { position: absolute; top: -30px; width: 14px; height: 22px; border-radius: 4px; animation: fallen linear forwards; pointer-events: none; }
+@keyframes fallen { to { transform: translateY(110vh) rotate(900deg); } }
+@media (prefers-reduced-motion: reduce) { .platz.dran, #lupe { animation: none; } .konfetti { display: none; } }
+@media (max-height: 560px) { #leiste { --g: min(60px, calc((100vw - 44px) / var(--n) - 8px)); } }

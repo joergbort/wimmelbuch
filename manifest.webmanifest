@@ -1,0 +1,2 @@
+{ "name": "Wimmelbuch", "short_name": "Wimmelbuch", "lang": "de", "start_url": ".", "display": "fullscreen", "background_color": "#d6b98f", "theme_color": "#d6b98f",
+  "icons": [{ "src": "bilder/icon.png", "sizes": "512x512", "type": "image/png" }] }
